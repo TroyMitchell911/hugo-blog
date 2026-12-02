@@ -1,0 +1,4 @@
+- id: series
+  translation: "系列："
+- id: series_part
+  translation: "第 {{ .Count }} 篇，共 {{ .Total }} 篇"

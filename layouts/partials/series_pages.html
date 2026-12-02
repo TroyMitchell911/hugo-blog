@@ -1,0 +1,7 @@
+{{- /* Published pages in the page's first series, in series_order. Returns nil if none. */ -}}
+{{- $ret := slice }}
+{{- with .Params.series }}
+{{- $name := index . 0 }}
+{{- $ret = sort (where site.RegularPages "Params.series" "intersect" (slice $name)) "Params.series_order" }}
+{{- end }}
+{{- return $ret }}

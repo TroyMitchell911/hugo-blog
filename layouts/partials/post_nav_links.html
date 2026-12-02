@@ -1,0 +1,43 @@
+{{- /* Posts in a series link to their neighbours in the series; others use PaperMod's default. */ -}}
+{{- $series := partial "series_pages.html" . }}
+{{- if gt (len $series) 1 }}
+{{- $prev := false }}{{ $next := false }}
+{{- range $i, $p := $series }}
+{{- if eq $p $ }}
+{{- if gt $i 0 }}{{ $prev = index $series (sub $i 1) }}{{ end }}
+{{- if lt (add $i 1) (len $series) }}{{ $next = index $series (add $i 1) }}{{ end }}
+{{- end }}
+{{- end }}
+<nav class="paginav">
+  {{- with $prev }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- else }}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if and (gt (len $pages) 1) (in $pages . ) }}
+<nav class="paginav">
+  {{- with $pages.Next . }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- with $pages.Prev . }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end }}

@@ -1,0 +1,18 @@
+{{- $page := .Page }}
+{{- $pages := partial "series_pages.html" $page }}
+{{- with $page.GetTerms "series" }}
+{{- $term := index . 0 }}
+{{- $pos := 0 }}
+{{- range $i, $p := $pages }}{{ if eq $p $page }}{{ $pos = add $i 1 }}{{ end }}{{ end }}
+<div class="series-box">
+  <div class="series-head">
+    {{ i18n "series" }}<a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+    <span class="series-pos">{{ i18n "series_part" (dict "Count" $pos "Total" (len $pages)) }}</span>
+  </div>
+  <ol>
+    {{- range $pages }}
+    <li>{{ if eq . $page }}<strong>{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</div>
+{{- end }}

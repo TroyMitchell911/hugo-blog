@@ -1,0 +1,12 @@
+.series-box {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  font-size: 15px;
+}
+.series-box .series-head { font-weight: 600; margin-bottom: 6px; }
+.series-box .series-pos { float: right; font-weight: 400; color: var(--secondary); }
+.series-box ol { margin: 0; padding-inline-start: 22px; }
+.series-box li { margin: 2px 0; }

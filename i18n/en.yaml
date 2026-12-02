@@ -1,0 +1,4 @@
+- id: series
+  translation: "Series: "
+- id: series_part
+  translation: "Part {{ .Count }} of {{ .Total }}"

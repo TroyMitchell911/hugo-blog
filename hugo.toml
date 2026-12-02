@@ -5,6 +5,11 @@ paginate = 20
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
 [params]
   description = "Troy Mitchell's blog on Linux kernel, embedded systems, RISC-V, and open-source development."
   keywords = ["Linux kernel", "embedded systems", "RISC-V", "operating systems", "open-source", "HPC"]
@@ -40,6 +45,11 @@ defaultContentLanguageInSubdir = false
       name = "Archives"
       url = "/archives/"
       weight = 5
+    [[languages.en.menu.main]]
+      identifier = "series"
+      name = "Series"
+      url = "/series/"
+      weight = 8
     [[languages.en.menu.main]]
       identifier = "tags"
       name = "Tags"
@@ -81,6 +91,11 @@ defaultContentLanguageInSubdir = false
       name = "归档"
       url = "/zh/archives/"
       weight = 5
+    [[languages.zh.menu.main]]
+      identifier = "series"
+      name = "系列"
+      url = "/zh/series/"
+      weight = 8
     [[languages.zh.menu.main]]
       identifier = "tags"
       name = "标签"
