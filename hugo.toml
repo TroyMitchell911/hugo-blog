@@ -110,6 +110,10 @@ defaultContentLanguageInSubdir = false
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
+[markup.goldmark.renderer]
+  # posts use <details> and <sup>
+  unsafe = true
+
 [markup.highlight]
   style = "dracula"
   lineNos = true
