@@ -1,0 +1,8 @@
+{{- /* Resolve images inside a page bundle so they get published; fall back to the raw URL. */ -}}
+{{- $u := urls.Parse .Destination }}
+{{- $src := .Destination }}
+{{- if not $u.IsAbs }}
+{{- with .Page.Resources.Get (strings.TrimPrefix "./" $u.Path) }}{{ $src = .RelPermalink }}{{ end }}
+{{- end -}}
+<img loading="lazy" src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- /**/ -}}

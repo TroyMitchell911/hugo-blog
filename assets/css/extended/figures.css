@@ -1,0 +1,6 @@
+/* Figures are drawn for a light background; keep them readable in dark mode. */
+.post-content img[src$=".svg"] {
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+}
