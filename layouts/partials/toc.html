@@ -1,0 +1,24 @@
+{{- /*
+  Replaces PaperMod's TOC. Wide screens: a sticky sidebar left of the article that
+  highlights the current section and only expands it (script in extend_footer.html).
+  Narrow screens: the usual collapsible box above the article.
+  Uses Hugo's TOC, i.e. h2-h3 (markup.tableOfContents defaults).
+*/ -}}
+{{- $toc := .TableOfContents }}
+{{- if findRE "<li>" $toc 1 }}
+{{- $title := i18n "toc" | default "Table of Contents" }}
+<aside class="toc-side" aria-label="{{ $title }}">
+  <div class="toc-side-inner">
+    <div class="toc-side-title">{{ $title }}</div>
+    {{ $toc }}
+  </div>
+</aside>
+<details class="toc toc-top"{{ if (.Param "TocOpen") }} open{{ end }}>
+  <summary accesskey="c" title="(Alt + C)">
+    <span class="title">{{ $title }}</span>
+  </summary>
+  <div class="inner">
+    {{ replace $toc `id="TableOfContents"` "" | safeHTML }}
+  </div>
+</details>
+{{- end }}

@@ -1,0 +1,56 @@
+/* Sidebar TOC (see layouts/partials/toc.html). Hidden until there is room left of the article. */
+.toc-side { display: none; }
+
+@media screen and (min-width: 1280px) {
+  .post-single { position: relative; }
+  /* The sidebar fills the whole left gutter (viewport edge to article edge) and the TOC is
+     centered in it, so the gap to the edge equals the gap to the article. The script in
+     extend_footer.html measures the gutter into --toc-gutter. */
+  .toc-side {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: var(--toc-gutter, 280px);
+  }
+  .toc-side-inner {
+    width: 240px;
+    margin: 0 auto;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  details.toc.toc-top { display: none; }
+}
+
+@media print {
+  .toc-side { display: none !important; }
+}
+
+.toc-side-title {
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 8px 10px;
+}
+.toc-side ul { list-style: none; margin: 0; padding: 0; }
+.toc-side ul ul { display: none; padding-inline-start: 12px; }
+.toc-side li.open > ul { display: block; }
+.toc-side a {
+  display: block;
+  padding: 3px 8px;
+  color: var(--secondary);
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+}
+.toc-side a:hover { color: var(--primary); }
+.toc-side a.active {
+  color: var(--primary);
+  font-weight: 600;
+  border-left-color: var(--primary);
+  background: var(--code-bg);
+}

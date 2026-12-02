@@ -1,0 +1,57 @@
+{{- /* Sidebar TOC: highlight the section being read and expand only that section. */ -}}
+<script>
+(function () {
+  var side = document.querySelector(".toc-side");
+  if (!side) return;
+  var inner = side.querySelector(".toc-side-inner");
+  var article = side.closest(".post-single");
+  function setGutter() {
+    var left = article.getBoundingClientRect().left + window.scrollX;
+    document.documentElement.style.setProperty("--toc-gutter", Math.max(0, left) + "px");
+  }
+  setGutter();
+  window.addEventListener("resize", setGutter);
+  var top = side.querySelector("nav > ul");
+  var map = new Map();
+  side.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var h = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (h) map.set(h, a);
+  });
+  var heads = Array.from(map.keys());
+  if (!heads.length || !top) return;
+  var cur = null;
+
+  function update() {
+    var active = heads[0];
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 80) active = heads[i];
+      else break;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = heads[heads.length - 1];
+    if (active === cur) return;
+    cur = active;
+
+    side.querySelectorAll(".active, .open").forEach(function (e) { e.classList.remove("active", "open"); });
+    var a = map.get(active);
+    a.classList.add("active");
+    // open the top-level section that contains the active heading
+    var li = a.closest("li");
+    while (li && li.parentElement !== top) li = li.parentElement.closest("li");
+    if (li) li.classList.add("open");
+
+    // keep the active entry visible when the sidebar scrolls
+    var r = a.getBoundingClientRect(), c = inner.getBoundingClientRect();
+    if (r.top < c.top + 24 || r.bottom > c.bottom - 24) inner.scrollTop += r.top - c.top - c.height / 3;
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
